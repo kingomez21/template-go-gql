@@ -1,0 +1,21 @@
+
+type User {
+    id: ID!
+    name: String!
+    email: String!
+    isActive: Boolean!
+}
+
+extend type Query {
+    users: [User!]!
+}
+
+extend type Mutation {
+    createUser(input: UserInput): String
+}
+
+input UserInput {
+    name: String!
+    email: String!
+    isActive: Boolean!
+}
