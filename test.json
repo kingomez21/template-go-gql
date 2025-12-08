@@ -1,0 +1,3 @@
+{
+  "query": "{ users { id name email isActive } }"
+}

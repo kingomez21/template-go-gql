@@ -6,12 +6,14 @@ import (
 	"template-go-gql/internal/service"
 )
 
-type UserHandler struct {}
+type UserHandler struct{}
 
 func (u *UserHandler) List(ctx context.Context) ([]*model.User, error) {
-	return service.GetUsers(ctx)
+	users := service.NewControllerService("conexion DB con tenant")
+	return users.GetUsers(ctx)
 }
 
 func (u *UserHandler) Create(ctx context.Context, user *model.UserInput) (*string, error) {
-	return service.PostUser(ctx, user)
+	created := service.NewControllerService("conexion db con tenant")
+	return created.PostUser(ctx, user)
 }

@@ -7,7 +7,8 @@ import (
 	"template-go-gql/internal/store"
 )
 
-func GetUsers(ctx context.Context) ([]*model.User, error) {
+
+func (cs *ControllerService) GetUsers(ctx context.Context) ([]*model.User, error) {
 	// 1. Recuperamos el valor usando nuestro helper
 	token := store.GetToken(ctx)
 
@@ -30,7 +31,7 @@ func GetUsers(ctx context.Context) ([]*model.User, error) {
 	return userList, nil
 }
 
-func PostUser(ctx context.Context, user *model.UserInput) (*string, error) {
+func (cs *ControllerService) PostUser(ctx context.Context, user *model.UserInput) (*string, error) {
 	// 1. Recuperamos el valor usando nuestro helper
 	token := store.GetToken(ctx)
 	// 2. Usamos el valor (ejemplo: validación)
